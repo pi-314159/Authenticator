@@ -3,20 +3,17 @@
 
 #include <actions/add.h>
 #include <tools/string.h>
+#include <tools/urlencodedecode.h>
 
 #include <openssl/evp.h>
 
 #include <iostream>
+#include <map>
 #include <ranges>
 #include <regex>
 
 namespace ACTIONS {
     std::string Add(std::vector<tOTP_object>& tOTPObjects, TOOLS::Crypto& crypto) {
-        std::map<std::string_view, std::string_view> urlEncode {
-            {"%20", " "}, {"%2B", "+"}, {"%2F", "/"},
-            {"%3A", ":"}, {"%3D", "="},
-            {"%40", "@"}};
-
         auto addStrObj = std::make_unique_for_overwrite<TOOLS::String>();
         std::string inputBuffer;
         std::cout << "Please input the TOTP URI beginning with \"otpauth\", then hit Enter TWICE to proceed:" << std::endl;
@@ -26,10 +23,7 @@ namespace ACTIONS {
         }
 
         if (inputBuffer.starts_with("otpauth://totp/")) {
-            inputBuffer = inputBuffer.substr(15);
-            for (auto& X: urlEncode) {
-                addStrObj->StringReplace(inputBuffer, X.first, X.second);
-            }
+            inputBuffer = TOOLS::UrlEncodeDecode(inputBuffer.substr(15), false);
             addStrObj.reset();
         }
         else {

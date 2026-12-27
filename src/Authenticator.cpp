@@ -2,6 +2,7 @@
 // License:      MIT
 
 #include <actions/add.h>
+#include <actions/buildtotpuri.h>
 #include <actions/generatetotp.h>
 #include <tools/file_io.h>
 #include <tools/vectortostring.h>
@@ -133,8 +134,8 @@ int main(int argc, char* argv[]) {
     std::cout << "\033[3J\033[2J\033[H" << std::flush;
 
     unsigned long long int selectedOTPIndex = 0;
-    std::string optionsAvailable = "aclq";
-    // action: [a] add; [d] delete; [l] list; [q] quit; [g] generate an OTP; [c] change password
+    std::string optionsAvailable = "aclqs";
+    // action: [a] add; [d] delete; [l] list; [q] quit; [g] generate an OTP; [c] change password; [s] show otpauth URI
     while (action[0] != 'q') {
         STARTLOOP:
         if (action[0] == 'g') {
@@ -179,6 +180,24 @@ int main(int argc, char* argv[]) {
                 std::cout << "Empty list.\n" << std::endl;
             }
         }
+        else if (action[0] == 's') {
+            if (tOTPObjectsSize > 0) {
+                unsigned long long tOTPObjectsSizeWidth = log10(tOTPObjectsSize + 1) + 3;
+                for (unsigned long long int j = 0; j < tOTPObjectsSize; ++j) {
+                    auto tempStr = "[" + std::to_string(1 + j) + "]";
+                    std::cout << std::setw(tOTPObjectsSizeWidth) << tempStr << "          " << ACTIONS::BuildTotpUri(tOTPObjects[j]) << std::endl;
+                }
+                std::cout << std::endl;
+                str->Input(action, "Screen contains sensitive TOTP secrets. Clear screen? [Y/n]");
+                if ((action[0] != 'N') && (action[0] != 'n')) {
+                    std::cout << "\033[3J\033[2J\033[H" << std::flush;
+                    std::cout << "\033[3J\033[2J\033[H" << std::flush;
+                }
+            }
+            else {
+                std::cout << "Empty list.\n" << std::endl;
+            }
+        }
         else if (action[0] == 'd') {
             if (tOTPObjectsSize > 1) {
                 tOTPObjects.erase(tOTPObjects.begin() + selectedOTPIndex);
@@ -211,7 +230,7 @@ int main(int argc, char* argv[]) {
             }
         }
 
-        str->Input(action, "Select from the following options:\nGenerate an OTP    [number]\nAdd                [a]\nDelete             [d[number]]\nList               [l]\nChange password    [c]\nQuit               [q]:\nEnter your choice:");
+        str->Input(action, "Select from the following options:\nGenerate an OTP    [number]\nList               [l]\nAdd                [a]\nDelete             [d[number]]\nShow TOTP URI      [s]\nChange password    [c]\nQuit               [q]\nEnter your choice:");
         if ((action[0] == 'd') || (action[0] == 'D')) {
             action.erase(0, 1);
             action = ' ' + action;
@@ -223,7 +242,7 @@ int main(int argc, char* argv[]) {
             }
             else {
                 if (action[0] == ' ') {
-                    str->Input(action, "Are your sure to delete [" + std::to_string(selectedOTPIndex) + "] " + tOTPObjects[selectedOTPIndex - 1].tag + "? [Y/n]");
+                    str->Input(action, "Are your sure to delete [" + std::to_string(selectedOTPIndex) + "] " + tOTPObjects[selectedOTPIndex - 1].tag + "? [y/N]");
                     action = ((action[0] == 'Y') || (action[0] == 'y')) ? "d" : "i";
                 }
                 else {
