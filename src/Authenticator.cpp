@@ -15,7 +15,7 @@
 
 int main(int argc, char* argv[]) {
     std::cout << "=========================== PI Authenticator ===========================\n"
-        "= Last Updated:      2024-07-11                                        =\n"
+        "= Last Updated:      2026-12-27                                        =\n"
         "= License:           MIT                                               =\n"
         "= GitHub Repository: github.com/pi-314159/Authenticator                =\n"
         "========================================================================\n\n" << std::endl;
@@ -129,7 +129,8 @@ int main(int argc, char* argv[]) {
     delete accountsFilePassword;
     accountsFilePath.reset();
     unsigned long long int tOTPObjectsSize = tOTPObjects.size();
-    std::cout << '\n' << std::endl;
+    std::cout << "\033[3J\033[2J\033[H" << std::flush;
+    std::cout << "\033[3J\033[2J\033[H" << std::flush;
 
     unsigned long long int selectedOTPIndex = 0;
     std::string optionsAvailable = "aclq";
@@ -155,6 +156,8 @@ int main(int argc, char* argv[]) {
                 auto toWrite = std::make_unique<std::string>("OK" + TOOLS::VectorToString(tOTPObjects));
                 fileIo->WriteBinary(*toWrite, crypto, key);
                 toWrite.reset();
+                std::cout << "\033[3J\033[2J\033[H" << std::flush;
+                std::cout << "\033[3J\033[2J\033[H" << std::flush;
                 std::cout << "Changed.\n" << std::endl;
             }
             else {
@@ -207,7 +210,7 @@ int main(int argc, char* argv[]) {
                 std::cout << action << '\n' << std::endl;
             }
         }
-        
+
         str->Input(action, "Select from the following options:\nGenerate an OTP    [number]\nAdd                [a]\nDelete             [d[number]]\nList               [l]\nChange password    [c]\nQuit               [q]:\nEnter your choice:");
         if ((action[0] == 'd') || (action[0] == 'D')) {
             action.erase(0, 1);
