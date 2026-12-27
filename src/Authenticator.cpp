@@ -14,6 +14,11 @@
 #include <iostream>
 #include <thread>
 
+void ClearScreen() {
+    std::cout << "\033[3J\033[2J\033[H" << std::flush;
+    std::cout << "\033[3J\033[2J\033[H" << std::flush;
+}
+
 int main(int argc, char* argv[]) {
     std::cout << "=========================== PI Authenticator ===========================\n"
         "= Last Updated:      2026-12-27                                        =\n"
@@ -130,8 +135,7 @@ int main(int argc, char* argv[]) {
     delete accountsFilePassword;
     accountsFilePath.reset();
     unsigned long long int tOTPObjectsSize = tOTPObjects.size();
-    std::cout << "\033[3J\033[2J\033[H" << std::flush;
-    std::cout << "\033[3J\033[2J\033[H" << std::flush;
+    ClearScreen();
 
     unsigned long long int selectedOTPIndex = 0;
     std::string optionsAvailable = "aclqs";
@@ -157,8 +161,7 @@ int main(int argc, char* argv[]) {
                 auto toWrite = std::make_unique<std::string>("OK" + TOOLS::VectorToString(tOTPObjects));
                 fileIo->WriteBinary(*toWrite, crypto, key);
                 toWrite.reset();
-                std::cout << "\033[3J\033[2J\033[H" << std::flush;
-                std::cout << "\033[3J\033[2J\033[H" << std::flush;
+                ClearScreen();
                 std::cout << "Changed.\n" << std::endl;
             }
             else {
@@ -190,8 +193,7 @@ int main(int argc, char* argv[]) {
                 std::cout << std::endl;
                 str->Input(action, "Screen contains sensitive TOTP secrets. Clear screen? [Y/n]");
                 if ((action[0] != 'N') && (action[0] != 'n')) {
-                    std::cout << "\033[3J\033[2J\033[H" << std::flush;
-                    std::cout << "\033[3J\033[2J\033[H" << std::flush;
+                    ClearScreen();
                 }
             }
             else {
@@ -222,6 +224,7 @@ int main(int argc, char* argv[]) {
                 auto toWrite = std::make_unique<std::string>("OK" + TOOLS::VectorToString(tOTPObjects));
                 fileIo->WriteBinary(*toWrite, crypto, key);
                 toWrite.reset();
+                ClearScreen();
                 std::cout << "Added.\n" << std::endl;
                 goto STARTLOOP;
             }
