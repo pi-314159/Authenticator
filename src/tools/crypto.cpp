@@ -3,6 +3,7 @@
 
 #include <tools/crypto.h>
 
+#include <openssl/evp.h>
 #include <openssl/hmac.h>
 
 #include <ranges>
@@ -15,7 +16,9 @@ namespace TOOLS {
             message[i] = (char)(unsigned char)(msg >> (56 - 8 * i));
         }
 
-        HMAC(CONST_hashAlgorithms.at(hashAlg), key, keySize, message, 8, result, resultSize);
+        EVP_MD* hashAlgMd = EVP_MD_fetch(nullptr, hashAlg.c_str(), nullptr);
+        if (hashAlgMd) HMAC(hashAlgMd, key, keySize, message, 8, result, resultSize);
+        EVP_MD_free(hashAlgMd);
         return;
     }
 

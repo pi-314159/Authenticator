@@ -7,6 +7,8 @@
 #include <totp.h>
 #include <tools/crypto.h>
 
+#include <map>
+
 namespace ACTIONS {
     std::string Add(std::vector<tOTP_object>& tOTPObjects, TOOLS::Crypto& crypto);
 }

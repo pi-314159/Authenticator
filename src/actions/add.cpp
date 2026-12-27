@@ -4,6 +4,8 @@
 #include <actions/add.h>
 #include <tools/string.h>
 
+#include <openssl/evp.h>
+
 #include <iostream>
 #include <ranges>
 #include <regex>
@@ -71,14 +73,14 @@ namespace ACTIONS {
             }
         }
 
-        std::string alg = "sha1";
+        std::string alg = "SHA1";
         if (totp.contains("algorithm")) {
-            if (crypto.CONST_hashAlgorithms.contains(totp["algorithm"])) {
-                alg = totp["algorithm"];
-            }
-            else {
+            EVP_MD* tmpMd = EVP_MD_fetch(nullptr, totp["algorithm"].c_str(), nullptr);
+            if (!tmpMd) {
                 return "ERROR: Invalid hash algorithm in the URI.";
             }
+            alg = EVP_MD_get0_name(tmpMd);
+            EVP_MD_free(tmpMd);
         }
 
         if (totp.contains("issuer") && (!tag.starts_with(totp["issuer"]))) tag = totp["issuer"] + "::" + tag;
