@@ -29,7 +29,7 @@ make
 
 ## Prebuilt Binaries
 
-Prebuilt binaries for x64 Windows and Linux can be found [here](https://github.com/pi-314159/Authenticator/releases "prebuilt binaries").
+Prebuilt binaries can be found [here](https://github.com/pi-314159/Authenticator/releases "prebuilt binaries").
 
 ## Usage
 

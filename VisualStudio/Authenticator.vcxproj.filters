@@ -57,6 +57,12 @@
     <ClInclude Include="..\src\include\actions\generatetotp.h">
       <Filter>Header Files\actions</Filter>
     </ClInclude>
+    <ClInclude Include="..\src\include\tools\urlencodedecode.h">
+      <Filter>Header Files\tools</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\include\actions\buildtotpuri.h">
+      <Filter>Header Files\actions</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="Authenticator.rc">
@@ -94,6 +100,12 @@
       <Filter>Source Files\tools</Filter>
     </ClCompile>
     <ClCompile Include="..\src\tools\vectortostring.cpp">
+      <Filter>Source Files\tools</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\actions\buildtotpuri.cpp">
+      <Filter>Source Files\actions</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\tools\urlencodedecode.cpp">
       <Filter>Source Files\tools</Filter>
     </ClCompile>
   </ItemGroup>
