@@ -6,6 +6,7 @@
 #include <tools/urlencodedecode.h>
 
 #include <openssl/evp.h>
+#include <openssl/objects.h>
 
 #include <iostream>
 #include <map>
@@ -73,7 +74,7 @@ namespace ACTIONS {
             if (!tmpMd) {
                 return "ERROR: Invalid hash algorithm in the URI.";
             }
-            alg = EVP_MD_get0_name(tmpMd);
+            alg = (EVP_MD_get_type(tmpMd) != NID_undef) ? OBJ_nid2sn(EVP_MD_get_type(tmpMd)) : EVP_MD_get0_name(tmpMd);
             EVP_MD_free(tmpMd);
         }
 
